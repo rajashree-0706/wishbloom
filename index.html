@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WishBloom 🌸</title>
+
+  <!-- for download feature -->
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e7, #d6fff3);
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      padding: 25px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    h2 {
+      color: #ff4d88;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #ff2f73;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    #wishCard {
+      background: rgba(255,255,255,0.6);
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    /* sparkles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkleMove 5s linear infinite;
+    }
+
+    @keyframes sparkleMove {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>🌸 WishBloom</h2>
+
+  <input type="text" id="name" placeholder="Your name">
+  <input type="text" id="mood" placeholder="Mood: happy / sad / dreamy">
+
+  <button onclick="generate()">Bloom Me ✨</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function generate() {
+  let name = document.getElementById("name").value;
+  let mood = document.getElementById("mood").value.toLowerCase();
+
+  const vibes = {
+    happy: [
+      "🌞 " + name + ", your smile can brighten unseen worlds.",
+      "✨ You are a walking sunshine, " + name + ".",
+      "🌸 Your happiness is your superpower."
+    ],
+    sad: [
+      "🌧️ " + name + ", even storms grow flowers later.",
+      "🫶 You are healing even if it feels slow.",
+      "🌙 Dark moments are temporary, your light is not."
+    ],
+    dreamy: [
+      "🌙 " + name + ", your dreams are quietly building you.",
+      "✨ What you imagine is already on its way.",
+      "🌸 You are made of future possibilities."
+    ],
+    default: [
+      "🌸 " + name + ", you are blooming in your own timing.",
+      "✨ Your journey is uniquely beautiful.",
+      "🌼 You are becoming something amazing."
+    ]
+  };
+
+  let list = vibes[mood] || vibes.default;
+  let msg = list[Math.floor(Math.random() * list.length)];
+
+  document.getElementById("result").innerHTML = `
+    <div id="wishCard">${msg}</div>
+
+    <button onclick="copyText('${msg}')">📋 Copy</button>
+    <button onclick="shareWhatsApp('${msg}')">💚 Share</button>
+    <button onclick="downloadCard()">📸 Download</button>
+  `;
+}
+
+/* copy */
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  alert("Copied 🌸");
+}
+
+/* whatsapp share */
+function shareWhatsApp(text) {
+  let url = "https://wa.me/?text=" + encodeURIComponent(text + " 🌸 WishBloom");
+  window.open(url, "_blank");
+}
+
+/* download image */
+function downloadCard() {
+  let card = document.getElementById("wishCard");
+
+  html2canvas(card).then(canvas => {
+    let link = document.createElement("a");
+    link.download = "wishbloom.png";
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+}
+
+/* sparkles */
+function createSparkles() {
+  for (let i = 0; i < 20; i++) {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * window.innerWidth + "px";
+    s.style.top = Math.random() * window.innerHeight + "px";
+    s.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(s);
+  }
+}
+
+createSparkles();
+</script>
+
+</body>
+</html>
